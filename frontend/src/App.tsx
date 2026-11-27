@@ -6,12 +6,14 @@ import CustomerPage from './pages/CustomerPage'
 import ClerkPage from './pages/ClerkPage'
 import NetworkPage from './pages/NetworkPage'
 import ActivationPage from './pages/ActivationPage'
+import BroadbandPage from './pages/BroadbandPage'
 
 const TABS = [
   { key: 'customer', label: '① 客户申请' },
   { key: 'clerk', label: '② 营业办理' },
   { key: 'network', label: '③ 网络任务' },
   { key: 'activation', label: '④ 激活核验' },
+  { key: 'broadband', label: '⑤ 宽带迁址' },
 ]
 
 function SimBar() {
@@ -78,7 +80,7 @@ export default function App() {
       <header className="topbar">
         <div className="brand">
           号卡更换与激活办理平台
-          <small>SIM Replacement & Activation · 全虚构适配器演练系统</small>
+          <small>SIM Replacement & Activation · 宽带迁址 Broadband Relocation · 全虚构演练系统</small>
         </div>
         <nav className="tabs">
           {TABS.map((t) => (
@@ -100,6 +102,7 @@ export default function App() {
         {tab === 'clerk' && <ClerkPage me={me} />}
         {tab === 'network' && <NetworkPage me={me} />}
         {tab === 'activation' && <ActivationPage me={me} />}
+        {tab === 'broadband' && <BroadbandPage me={me} />}
       </main>
       <Toaster />
     </div>

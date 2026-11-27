@@ -30,6 +30,9 @@ class Settings:
     support_clerk: str = "营业值班经理 王岚 工号 B002（营业厅 1 号台 / 分机 8001）"
     support_network: str = "网络值班调度 陈工 工号 N001（网络办理台 / 分机 9100）"
     support_hotline: str = "服务监督热线 400-000-1004（虚构）"
+    # 宽带移机：营业/装维/物业口径（虚构）
+    support_broadband: str = "宽带装维调度 赵工 工号 F001（装维台 / 分机 9300）"
+    support_property: str = "新址楼宇物业工程部 值班电话 分机 6601（虚构）"
 
 
 settings = Settings()

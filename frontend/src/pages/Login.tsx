@@ -4,9 +4,9 @@ import { runAction } from '../ui'
 
 const ACCOUNTS = [
   { username: 'admin', password: 'admin123', title: '系统管理员（全角色权限，推荐演示）', who: 'admin' },
-  { username: 'clerk01', password: 'test1234', title: '营业员 王岚', who: '营业受理 / 身份核验 / 分卡 / 库存' },
-  { username: 'net01', password: 'test1234', title: '网络办理员 陈工', who: '准备 / 停旧 / 启新 / 查询 / 模拟钟' },
-  { username: '13900001111', password: 'test1234', title: '客户 李明（13900001111）', who: '提交申请 / 核验 / 确认 / 结清' },
+  { username: 'clerk01', password: 'test1234', title: '营业员 王岚', who: '受理 / 核验 / 分卡 / 宽带工勘许可' },
+  { username: 'net01', password: 'test1234', title: '网络办理员 陈工', who: '网络指令 / 宽带施工测试回收 / 模拟钟' },
+  { username: '13900001111', password: 'test1234', title: '客户 李明（13900001111）', who: '换卡 / 宽带迁址申请与确认切换' },
 ]
 
 export default function Login({ onLogin }: { onLogin: (u: any) => void }) {
@@ -59,7 +59,7 @@ export default function Login({ onLogin }: { onLogin: (u: any) => void }) {
           </button>
         </form>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 12 }}>
-          <span className="tiny">验证脚本：scripts/verify_scenarios.py（80 项断言）</span>
+          <span className="tiny">验证脚本：scripts/verify_scenarios.py（80 项）/ verify_broadband.py（78 项）</span>
           <button className="btn sm" onClick={resetDemo}>重置虚构数据</button>
         </div>
       </div>

@@ -2,7 +2,8 @@
 
 - 指令到期时适配器先形成“网络侧真实结果”(adapter_outcome)；
 - lose_response 故障下真实结果已发生，但平台收不到回执 -> 超时转 unknown；
-- scheduled_receipts 用来模拟“旧启用回执晚到”等乱序/重复回执。
+- scheduled_receipts 用来模拟“旧启用回执晚到”等乱序/重复回执；
+- 宽带移机施工分段也按同一模拟时钟推进（advance_works）。
 """
 from __future__ import annotations
 
@@ -214,6 +215,10 @@ def tick(db: Session, minutes: int = 1) -> dict:
                           detail=f"指令 {cmd.command_no} 必须先查询核对。",
                           order_id=cmd.order_id)
             events.append({"type": "unknown", "command_no": cmd.command_no, "kind": cmd.kind})
+
+        # 4) 宽带移机施工分段（与号卡指令共用同一模拟钟）
+        from .broadband import advance_works
+        events.extend(advance_works(db, t))
 
     db.flush()
     return {"now_sim": get_clock(db).now_sim.isoformat(sep=" "), "events": events}

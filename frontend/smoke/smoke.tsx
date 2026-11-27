@@ -61,6 +61,18 @@ async function main() {
   const lj = await lr.json()
   w.localStorage.setItem('simswap_token', lj.token)
 
+  // 订单详情需要一个换卡单；若当前数据为空则先造一张（幂等：有在办/已办单即跳过）
+  const orders = await (await realFetch(BACKEND + '/api/orders', {
+    headers: { Authorization: 'Bearer ' + lj.token },
+  })).json()
+  if (!orders?.items?.length) {
+    await realFetch(BACKEND + '/api/orders', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', Authorization: 'Bearer ' + lj.token },
+      body: JSON.stringify({ msisdn: '13900001111', reason: 'normal_upgrade' }),
+    })
+  }
+
   await act(async () => {
     createRoot(w.document.getElementById('root')).render(React.createElement(App))
   })
@@ -91,6 +103,13 @@ async function main() {
   await sleep(2000)
   if (!text().includes('激活凭据台账')) throw new Error('激活页未渲染')
   console.log('PASS 激活核验页渲染')
+
+  await act(async () => { clickByText('宽带迁址') })
+  await sleep(2000)
+  if (!text().includes('家庭宽带迁址')) throw new Error('宽带迁址页未渲染')
+  if (!text().includes('新址楼宇资源')) throw new Error('宽带新址资源区未渲染')
+  if (!text().includes('提交宽带移机申请')) throw new Error('宽带申请表单未渲染')
+  console.log('PASS 宽带迁址页渲染')
 
   if (fatal.length) {
     console.error('FATAL RUNTIME ERRORS:\n' + fatal.join('\n---\n'))

@@ -89,6 +89,7 @@ export function Empty({ text = '暂无数据' }: { text?: string }) {
   return <div className="empty">{text}</div>
 }
 
+/** 宽带移机订单浏览器：左列表 + 右 BbOrderDetail */
 export function useNowTick(refreshMs = 1000) {
   const [, setN] = useState(0)
   useEffect(() => {
